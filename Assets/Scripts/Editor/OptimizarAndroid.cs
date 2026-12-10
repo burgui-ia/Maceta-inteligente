@@ -61,12 +61,12 @@ public static class OptimizarAndroid
         // ── 4. Player Settings de Android ──
         var android = NamedBuildTarget.Android;
         PlayerSettings.SetScriptingBackend(android, ScriptingImplementation.IL2CPP);
-        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
+        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64; // Vuforia solo soporta ARM64
         PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
         PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { GraphicsDeviceType.OpenGLES3, GraphicsDeviceType.Vulkan });
         PlayerSettings.Android.optimizedFramePacing = true;
         PlayerSettings.SetMobileMTRendering(android, true);
-        log.AppendLine("  • Android: IL2CPP, ARMv7 + ARM64, OpenGL ES 3 primero (más compatible en gama baja), Frame Pacing");
+        log.AppendLine("  • Android: IL2CPP, ARM64, OpenGL ES 3 primero (más compatible en gama baja), Frame Pacing");
 
         // ── 5. Quitar del APK el código que no se usa (Assets/link.xml protege lo necesario) ──
         PlayerSettings.SetManagedStrippingLevel(android, ManagedStrippingLevel.High);

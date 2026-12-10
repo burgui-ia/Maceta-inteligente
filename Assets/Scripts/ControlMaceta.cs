@@ -84,6 +84,9 @@ public class ControlMaceta : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void AutoInicializarEnPlay()
     {
+        // Solo en la escena principal (no en la escena de Realidad Aumentada del logo)
+        var escena = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        if (escena != "Maceta_inteligente" && escena != "SampleScene") return;
         if (FindFirstObjectByType<ControlMaceta>() == null)
         {
             var go = new GameObject("ControlMaceta");
@@ -264,6 +267,12 @@ public class ControlMaceta : MonoBehaviour
     }
 
     public void ZoomAgua() => ZoomPanelSolar();
+
+    /// Botón "Realidad Aumentada": abre la cámara (Vuforia) para ver la maceta en 3D sobre su foto.
+    public void AbrirRealidadAumentada()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Maceta_AR");
+    }
 
     public void VistaGeneral()
     {
@@ -859,6 +868,9 @@ public class ControlMaceta : MonoBehaviour
 
             botonGeneral = panelBotones.transform.Find("Boton_General")?.GetComponent<Button>();
             if (botonGeneral != null) { botonGeneral.onClick.RemoveAllListeners(); botonGeneral.onClick.AddListener(VistaGeneral); }
+
+            var botonRA = panelBotones.transform.Find("Boton_RA")?.GetComponent<Button>();
+            if (botonRA != null) { botonRA.onClick.RemoveAllListeners(); botonRA.onClick.AddListener(AbrirRealidadAumentada); }
         }
     }
 

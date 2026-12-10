@@ -13,6 +13,7 @@ using UnityEngine.UI;
 public static class ActualizarPantallaInicio
 {
     const string RutaLogo = "Assets/Imagenes/LogoMarista.png";
+    const string RutaLogoEmpresa = "Assets/Imagenes/LogoMacetaInteligente.png";
 
     // Colores
     static readonly Color Fondo = new Color(0.08f, 0.10f, 0.14f, 0.96f);
@@ -54,11 +55,18 @@ public static class ActualizarPantallaInicio
         imgCuadro.type = Image.Type.Sliced;
         imgCuadro.pixelsPerUnitMultiplier = 0.4f; // esquinas más redondas
 
-        // ── Columna izquierda: logo sobre fondo blanco ──
+        // ── Columna izquierda: logo de la "empresa" Maceta Inteligente + logo de la universidad ──
         var fondoLogo = CrearImagen(cuadro, "Logo_Fondo", new Vector2(40, -40), new Vector2(320, 560), Color.white, redondeado);
         fondoLogo.pixelsPerUnitMultiplier = 0.4f;
-        var logo = CrearImagen(fondoLogo.transform, "Logo_Marista", new Vector2(30, -85), new Vector2(260, 390), Color.white, CargarLogo());
-        logo.preserveAspect = true;
+        var logoEmpresa = CrearImagen(fondoLogo.transform, "Logo_Maceta_Inteligente", new Vector2(20, -20), new Vector2(280, 280), Color.white, CargarSprite(RutaLogoEmpresa));
+        logoEmpresa.preserveAspect = true;
+        CrearTexto(fondoLogo.transform, "Texto_Empresa", "Tecnología que cuida lo que crece",
+            18, FontStyle.Italic, new Color(0.15f, 0.30f, 0.20f), new Vector2(20, -306), new Vector2(280, 30)).alignment = TextAnchor.UpperCenter;
+        CrearImagen(fondoLogo.transform, "Separador_Logos", new Vector2(40, -350), new Vector2(240, 2), new Color(0f, 0f, 0f, 0.12f), null);
+        CrearTexto(fondoLogo.transform, "Texto_Presenta", "Un proyecto de",
+            16, FontStyle.Normal, new Color(0.40f, 0.45f, 0.48f), new Vector2(20, -364), new Vector2(280, 24)).alignment = TextAnchor.UpperCenter;
+        var logoUni = CrearImagen(fondoLogo.transform, "Logo_Marista", new Vector2(105, -392), new Vector2(110, 150), Color.white, CargarSprite(RutaLogo));
+        logoUni.preserveAspect = true;
 
         // ── Columna derecha: textos ──
         float x = 410, ancho = 830;
@@ -112,10 +120,10 @@ public static class ActualizarPantallaInicio
         Debug.Log("Pantalla de inicio actualizada con el logo, la introducción y tu nombre. Guarda la escena con Ctrl+S.");
     }
 
-    static Sprite CargarLogo()
+    static Sprite CargarSprite(string ruta)
     {
-        var imp = AssetImporter.GetAtPath(RutaLogo) as TextureImporter;
-        if (imp == null) { Debug.LogWarning($"No se encontró {RutaLogo}."); return null; }
+        var imp = AssetImporter.GetAtPath(ruta) as TextureImporter;
+        if (imp == null) { Debug.LogWarning($"No se encontró {ruta}."); return null; }
         if (imp.textureType != TextureImporterType.Sprite)
         {
             imp.textureType = TextureImporterType.Sprite;
@@ -124,7 +132,7 @@ public static class ActualizarPantallaInicio
             imp.alphaIsTransparency = true;
             imp.SaveAndReimport();
         }
-        return AssetDatabase.LoadAssetAtPath<Sprite>(RutaLogo);
+        return AssetDatabase.LoadAssetAtPath<Sprite>(ruta);
     }
 
     /// Imagen anclada arriba a la izquierda del padre (pos.y negativo = hacia abajo).

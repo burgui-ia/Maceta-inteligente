@@ -1,0 +1,26 @@
+{
+    "name": "MacetaVuforia.Editor",
+    "rootNamespace": "",
+    "references": [
+        "MacetaVuforia"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "MACETA_VUFORIA"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.ptc.vuforia.engine",
+            "expression": "",
+            "define": "MACETA_VUFORIA"
+        }
+    ],
+    "noEngineReferences": false
+}
