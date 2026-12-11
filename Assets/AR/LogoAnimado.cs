@@ -16,8 +16,13 @@ public class LogoAnimado : MonoBehaviour
     public float velocidadFlotar = 1.6f;
     public float velocidadLatido = 3f;
 
+    [Header("Controles (los usa la interfaz de RA)")]
+    public bool girando = true;
+    [Range(0.4f, 3f)] public float escalaUsuario = 1f;
+
     Transform modelo;
     Vector3 escalaFinal, posicionBase;
+    Quaternion rotacionInicial;
     float tiempo;
     readonly List<(Material mat, Color color)> leds = new List<(Material, Color)>();
 
@@ -26,6 +31,7 @@ public class LogoAnimado : MonoBehaviour
         modelo = transform.childCount > 0 ? transform.GetChild(0) : transform;
         escalaFinal = modelo.localScale;
         posicionBase = modelo.localPosition;
+        rotacionInicial = modelo.localRotation;
         modelo.localScale = Vector3.zero;
 
         foreach (var r in GetComponentsInChildren<Renderer>())
@@ -39,6 +45,24 @@ public class LogoAnimado : MonoBehaviour
     /// Vuelve a reproducir la aparición (se llama cada vez que se detecta la tarjeta).
     public void Reiniciar() => tiempo = 0f;
 
+    /// Gira el modelo a mano (grados, positivo = a la derecha).
+    public void Girar(float grados)
+    {
+        if (modelo != null) modelo.Rotate(Vector3.up, -grados, Space.Self);
+    }
+
+    /// Cambia el tamaño (factor sobre el actual), dentro de un rango razonable.
+    public void Escalar(float factor) => escalaUsuario = Mathf.Clamp(escalaUsuario * factor, 0.4f, 3f);
+
+    /// Vuelve a la posición, tamaño y giro originales.
+    public void Restablecer()
+    {
+        escalaUsuario = 1f;
+        girando = true;
+        if (modelo != null) modelo.localRotation = rotacionInicial;
+        tiempo = 0f;
+    }
+
     void Update()
     {
         tiempo += Time.deltaTime;
@@ -47,11 +71,11 @@ public class LogoAnimado : MonoBehaviour
         float t = Mathf.Clamp01(tiempo / duracionAparicion);
         const float c1 = 1.70158f, c3 = c1 + 1f;
         float rebote = 1f + c3 * Mathf.Pow(t - 1f, 3) + c1 * Mathf.Pow(t - 1f, 2);
-        modelo.localScale = escalaFinal * rebote;
+        modelo.localScale = escalaFinal * rebote * escalaUsuario;
 
         // 2. Flotar y girar
         modelo.localPosition = posicionBase + Vector3.up * (Mathf.Sin(tiempo * velocidadFlotar) * 0.5f + 0.5f) * alturaFlotar;
-        modelo.Rotate(Vector3.up, velocidadGiro * Time.deltaTime, Space.Self);
+        if (girando) modelo.Rotate(Vector3.up, velocidadGiro * Time.deltaTime, Space.Self);
 
         // 3. LEDs que laten
         float brillo = 0.75f + 0.35f * (Mathf.Sin(tiempo * velocidadLatido) * 0.5f + 0.5f);

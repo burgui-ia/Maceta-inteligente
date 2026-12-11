@@ -13,7 +13,7 @@ public static class CompilarAPK
     [MenuItem("Maceta/Compilar APK")]
     static void Compilar()
     {
-        string carpeta = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments), "Uni", "Graficas", "APK_FINAL");
+        string carpeta = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments), "Uni", "Graficas", "Proyecto final");
         Directory.CreateDirectory(carpeta);
         string ruta = Path.Combine(carpeta, "MacetaInteligente.apk");
 
